@@ -1,0 +1,714 @@
+use ecommerceDB
+
+
+db.createCollection("products")
+db.createCollection("orders")
+switched to db ecommerceDB
+
+use ecommerceDB
+
+
+db.createCollection("products")
+db.createCollection("orders")
+already on db ecommerceDB
+db.products.insertMany([
+  {
+    name: "Rice Bag 25kg",
+    category: "Groceries",
+    price: 32000,
+    stock: 20,
+    ratings: [5,4,4,3],
+    tags: ["food","bulk"],
+    supplier: { name: "AgroMart", country: "Nigeria" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Cooking Oil 5L",
+    category: "Groceries",
+    price: 12000,
+    stock: 50,
+    ratings: [4,4,5],
+    tags: ["food","kitchen"],
+    supplier: { name: "SunFoods", country: "Malaysia" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Detergent Powder",
+    category: "Household",
+    price: 2500,
+    stock: 100,
+    ratings: [3,4,4,5],
+    tags: ["cleaning","laundry"],
+    supplier: { name: "CleanCo", country: "Nigeria" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Men's Sneakers",
+    category: "Clothing",
+    price: 18000,
+    stock: 12,
+    ratings: [5,4,5],
+    tags: ["fashion","shoes"],
+    supplier: { name: "StyleHub", country: "Italy" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Women's Handbag",
+    category: "Clothing",
+    price: 25000,
+    stock: 8,
+    ratings: [5,5,4],
+    tags: ["fashion","premium"],
+    supplier: { name: "FashionWorld", country: "France" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a23a3cd006fc4df236c3d75'),
+    '1': ObjectId('6a23a3cd006fc4df236c3d76'),
+    '2': ObjectId('6a23a3cd006fc4df236c3d77'),
+    '3': ObjectId('6a23a3cd006fc4df236c3d78'),
+    '4': ObjectId('6a23a3cd006fc4df236c3d79')
+  }
+}
+db.orders.insertMany([
+  {
+    customer: "John Doe",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 32000 },
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 12000 }
+    ],
+    totalAmount: 76000,
+    status: "pending",
+    orderDate: new Date("2026-06-01"),
+    deliveryDate: new Date("2026-06-05")
+  },
+  {
+    customer: "Jane Smith",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 4, unitPrice: 2500 }
+    ],
+    totalAmount: 10000,
+    status: "shipped",
+    orderDate: new Date("2026-05-20"),
+    deliveryDate: new Date("2026-05-25")
+  },
+  {
+    customer: "Michael Johnson",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 18000 }
+    ],
+    totalAmount: 18000,
+    status: "delivered",
+    orderDate: new Date("2026-04-15"),
+    deliveryDate: new Date("2026-04-20")
+  },
+  {
+    customer: "Sarah Lee",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 3, unitPrice: 4500 }
+    ],
+    totalAmount: 13500,
+    status: "pending",
+    orderDate: new Date("2026-06-02"),
+    deliveryDate: new Date("2026-06-07")
+  },
+  {
+    customer: "David Brown",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 15000 }
+    ],
+    totalAmount: 30000,
+    status: "cancelled",
+    orderDate: new Date("2026-05-10"),
+    deliveryDate: new Date("2026-05-15")
+  },
+  {
+    customer: "Emily Davis",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 5, unitPrice: 1200 }
+    ],
+    totalAmount: 6000,
+    status: "shipped",
+    orderDate: new Date("2026-05-18"),
+    deliveryDate: new Date("2026-05-22")
+  },
+  {
+    customer: "Chris Wilson",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 25000 }
+    ],
+    totalAmount: 25000,
+    status: "delivered",
+    orderDate: new Date("2026-04-28"),
+    deliveryDate: new Date("2026-05-03")
+  },
+  {
+    customer: "Laura Martinez",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 7000 }
+    ],
+    totalAmount: 14000,
+    status: "pending",
+    orderDate: new Date("2026-06-03"),
+    deliveryDate: new Date("2026-06-08")
+  },
+  {
+    customer: "Daniel Thomas",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 20000 }
+    ],
+    totalAmount: 20000,
+    status: "shipped",
+    orderDate: new Date("2026-05-12"),
+    deliveryDate: new Date("2026-05-17")
+  },
+  {
+    customer: "Sophia White",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 15000 }
+    ],
+    totalAmount: 30000,
+    status: "delivered",
+    orderDate: new Date("2026-04-22"),
+    deliveryDate: new Date("2026-04-27")
+  },
+  {
+    customer: "James Green",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 3, unitPrice: 3500 }
+    ],
+    totalAmount: 10500,
+    status: "pending",
+    orderDate: new Date("2026-06-04"),
+    deliveryDate: new Date("2026-06-09")
+  },
+  {
+    customer: "Olivia Hall",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 15000 }
+    ],
+    totalAmount: 15000,
+    status: "cancelled",
+    orderDate: new Date("2026-05-05"),
+    deliveryDate: new Date("2026-05-10")
+  },
+  {
+    customer: "Ethan Scott",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 2500 }
+    ],
+    totalAmount: 5000,
+    status: "shipped",
+    orderDate: new Date("2026-05-15"),
+    deliveryDate: new Date("2026-05-20")
+  },
+  {
+    customer: "Grace King",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 25000 }
+    ],
+    totalAmount: 25000,
+    status: "delivered",
+    orderDate: new Date("2026-04-30"),
+    deliveryDate: new Date("2026-05-05")
+  },
+  {
+    customer: "Henry Adams",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 12000 }
+    ],
+    totalAmount: 24000,
+    status: "pending",
+    orderDate: new Date("2026-06-05"),
+    deliveryDate: new Date("2026-06-10")
+  },
+  {
+    customer: "Isabella Nelson",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 3, unitPrice: 4500 }
+    ],
+    totalAmount: 13500,
+    status: "shipped",
+    orderDate: new Date("2026-05-25"),
+    deliveryDate: new Date("2026-05-30")
+  },
+  {
+    customer: "Matthew Carter",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 18000 }
+    ],
+    totalAmount: 18000,
+    status: "delivered",
+    orderDate: new Date("2026-04-18"),
+    deliveryDate: new Date("2026-04-23")
+  },
+  {
+    customer: "Chloe Roberts",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 1500 }
+    ],
+    totalAmount: 3000,
+    status: "pending",
+    orderDate: new Date("2026-06-06"),
+    deliveryDate: new Date("2026-06-11")
+  },
+  {
+    customer: "Benjamin Lewis",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 15000 }
+    ],
+    totalAmount: 15000,
+    status: "cancelled",
+    orderDate: new Date("2026-05-08"),
+    deliveryDate: new Date("2026-05-13")
+  },
+  {
+    customer: "Mia Walker",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 7000 }
+    ],
+    totalAmount: 14000,
+    status: "shipped",
+    orderDate: new Date("2026-05-28"),
+    deliveryDate: new Date("2026-06-02")
+  }
+])
+BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+db.orders.insertMany([
+  {
+    customer: "John Doe",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 32000 },
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 12000 }
+    ],
+    totalAmount: 76000,
+    status: "pending",
+    orderDate: new Date("2026-06-01"),
+    deliveryDate: new Date("2026-06-05")
+  },
+  {
+    customer: "Jane Smith",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 4, unitPrice: 2500 }
+    ],
+    totalAmount: 10000,
+    status: "shipped",
+    orderDate: new Date("2026-05-20"),
+    deliveryDate: new Date("2026-05-25")
+  },
+  {
+    customer: "Michael Johnson",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 18000 }
+    ],
+    totalAmount: 18000,
+    status: "delivered",
+    orderDate: new Date("2026-04-15"),
+    deliveryDate: new Date("2026-04-20")
+  },
+  {
+    customer: "Sarah Lee",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 3, unitPrice: 4500 }
+    ],
+    totalAmount: 13500,
+    status: "pending",
+    orderDate: new Date("2026-06-02"),
+    deliveryDate: new Date("2026-06-07")
+  },
+  {
+    customer: "David Brown",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 15000 }
+    ],
+    totalAmount: 30000,
+    status: "cancelled",
+    orderDate: new Date("2026-05-10"),
+    deliveryDate: new Date("2026-05-15")
+  },
+  {
+    customer: "Emily Davis",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 5, unitPrice: 1200 }
+    ],
+    totalAmount: 6000,
+    status: "shipped",
+    orderDate: new Date("2026-05-18"),
+    deliveryDate: new Date("2026-05-22")
+  },
+  {
+    customer: "Chris Wilson",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 25000 }
+    ],
+    totalAmount: 25000,
+    status: "delivered",
+    orderDate: new Date("2026-04-28"),
+    deliveryDate: new Date("2026-05-03")
+  },
+  {
+    customer: "Laura Martinez",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 7000 }
+    ],
+    totalAmount: 14000,
+    status: "pending",
+    orderDate: new Date("2026-06-03"),
+    deliveryDate: new Date("2026-06-08")
+  },
+  {
+    customer: "Daniel Thomas",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 20000 }
+    ],
+    totalAmount: 20000,
+    status: "shipped",
+    orderDate: new Date("2026-05-12"),
+    deliveryDate: new Date("2026-05-17")
+  },
+  {
+    customer: "Sophia White",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 15000 }
+    ],
+    totalAmount: 30000,
+    status: "delivered",
+    orderDate: new Date("2026-04-22"),
+    deliveryDate: new Date("2026-04-27")
+  },
+  {
+    customer: "James Green",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 3, unitPrice: 3500 }
+    ],
+    totalAmount: 10500,
+    status: "pending",
+    orderDate: new Date("2026-06-04"),
+    deliveryDate: new Date("2026-06-09")
+  },
+  {
+    customer: "Olivia Hall",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 15000 }
+    ],
+    totalAmount: 15000,
+    status: "cancelled",
+    orderDate: new Date("2026-05-05"),
+    deliveryDate: new Date("2026-05-10")
+  },
+  {
+    customer: "Ethan Scott",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 2500 }
+    ],
+    totalAmount: 5000,
+    status: "shipped",
+    orderDate: new Date("2026-05-15"),
+    deliveryDate: new Date("2026-05-20")
+  },
+  {
+    customer: "Grace King",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 25000 }
+    ],
+    totalAmount: 25000,
+    status: "delivered",
+    orderDate: new Date("2026-04-30"),
+    deliveryDate: new Date("2026-05-05")
+  },
+  {
+    customer: "Henry Adams",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 12000 }
+    ],
+    totalAmount: 24000,
+    status: "pending",
+    orderDate: new Date("2026-06-05"),
+    deliveryDate: new Date("2026-06-10")
+  },
+  {
+    customer: "Isabella Nelson",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 3, unitPrice: 4500 }
+    ],
+    totalAmount: 13500,
+    status: "shipped",
+    orderDate: new Date("2026-05-25"),
+    deliveryDate: new Date("2026-05-30")
+  },
+  {
+    customer: "Matthew Carter",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 18000 }
+    ],
+    totalAmount: 18000,
+    status: "delivered",
+    orderDate: new Date("2026-04-18"),
+    deliveryDate: new Date("2026-04-23")
+  },
+  {
+    customer: "Chloe Roberts",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 1500 }
+    ],
+    totalAmount: 3000,
+    status: "pending",
+    orderDate: new Date("2026-06-06"),
+    deliveryDate: new Date("2026-06-11")
+  },
+  {
+    customer: "Benjamin Lewis",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 1, unitPrice: 15000 }
+    ],
+    totalAmount: 15000,
+    status: "cancelled",
+    orderDate: new Date("2026-05-08"),
+    deliveryDate: new Date("2026-05-13")
+  },
+  {
+    customer: "Mia Walker",
+    items: [
+      { productId: ObjectId("PUT_PRODUCT_ID_HERE"), quantity: 2, unitPrice: 7000 }
+    ],
+    totalAmount: 14000,
+    status: "shipped",
+    orderDate: new Date("2026-05-28"),
+    deliveryDate: new Date("2026-06-02")
+  }
+])
+BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+db.products.insertMany([
+  {
+    name: "Rice Bag 25kg",
+    category: "Groceries",
+    price: 32000,
+    stock: 20,
+    ratings: [5,4,4,3],
+    tags: ["food","bulk"],
+    supplier: { name: "AgroMart", country: "Nigeria" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Cooking Oil 5L",
+    category: "Groceries",
+    price: 12000,
+    stock: 50,
+    ratings: [4,4,5],
+    tags: ["food","kitchen"],
+    supplier: { name: "SunFoods", country: "Malaysia" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Detergent Powder",
+    category: "Household",
+    price: 2500,
+    stock: 100,
+    ratings: [3,4,4,5],
+    tags: ["cleaning","laundry"],
+    supplier: { name: "CleanCo", country: "Nigeria" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Men's Sneakers",
+    category: "Clothing",
+    price: 18000,
+    stock: 12,
+    ratings: [5,4,5],
+    tags: ["fashion","shoes"],
+    supplier: { name: "StyleHub", country: "Italy" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+  {
+    name: "Women's Handbag",
+    category: "Clothing",
+    price: 25000,
+    stock: 8,
+    ratings: [5,5,4],
+    tags: ["fashion","premium"],
+    supplier: { name: "FashionWorld", country: "France" },
+    createdAt: new Date(),
+    isAvailable: true
+  },
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a23a4cd006fc4df236c3d7a'),
+    '1': ObjectId('6a23a4cd006fc4df236c3d7b'),
+    '2': ObjectId('6a23a4cd006fc4df236c3d7c'),
+    '3': ObjectId('6a23a4cd006fc4df236c3d7d'),
+    '4': ObjectId('6a23a4cd006fc4df236c3d7e')
+  }
+}
+db.products.find({}, { name: 1 })
+{
+  _id: ObjectId('6a23a3cd006fc4df236c3d75'),
+  name: 'Rice Bag 25kg'
+}
+{
+  _id: ObjectId('6a23a3cd006fc4df236c3d76'),
+  name: 'Cooking Oil 5L'
+}
+{
+  _id: ObjectId('6a23a3cd006fc4df236c3d77'),
+  name: 'Detergent Powder'
+}
+{
+  _id: ObjectId('6a23a3cd006fc4df236c3d78'),
+  name: "Men's Sneakers"
+}
+{
+  _id: ObjectId('6a23a3cd006fc4df236c3d79'),
+  name: "Women's Handbag"
+}
+{
+  _id: ObjectId('6a23a4cd006fc4df236c3d7a'),
+  name: 'Rice Bag 25kg'
+}
+{
+  _id: ObjectId('6a23a4cd006fc4df236c3d7b'),
+  name: 'Cooking Oil 5L'
+}
+{
+  _id: ObjectId('6a23a4cd006fc4df236c3d7c'),
+  name: 'Detergent Powder'
+}
+{
+  _id: ObjectId('6a23a4cd006fc4df236c3d7d'),
+  name: "Men's Sneakers"
+}
+{
+  _id: ObjectId('6a23a4cd006fc4df236c3d7e'),
+  name: "Women's Handbag"
+}
+
+db.products.find({ category: "Electronics", price: { $gte: 10000, $lte: 50000 }, isAvailable: true })
+
+
+db.products.find({
+  $expr: {
+    $and: [
+      { $lt: ["$stock", 10] },
+      { $or: [
+        { $eq: ["$category", "Electronics"] },
+        { $gt: [ { $avg: "$ratings" }, 4.0 ] }
+      ]}
+    ]
+  }
+})
+
+
+db.products.find({ tags: { $all: ["wireless","premium"] } })
+
+
+db.orders.find({ items: { $elemMatch: { quantity: { $gt: 3 }, unitPrice: { $gt: 5000 } } } })
+
+
+db.products.find({ discount: { $exists: false } }, { name: 1, price: 1, category: 1, _id: 0 })
+{
+  name: 'Rice Bag 25kg',
+  category: 'Groceries',
+  price: 32000
+}
+{
+  name: 'Cooking Oil 5L',
+  category: 'Groceries',
+  price: 12000
+}
+{
+  name: 'Detergent Powder',
+  category: 'Household',
+  price: 2500
+}
+{
+  name: "Men's Sneakers",
+  category: 'Clothing',
+  price: 18000
+}
+{
+  name: "Women's Handbag",
+  category: 'Clothing',
+  price: 25000
+}
+{
+  name: 'Rice Bag 25kg',
+  category: 'Groceries',
+  price: 32000
+}
+{
+  name: 'Cooking Oil 5L',
+  category: 'Groceries',
+  price: 12000
+}
+{
+  name: 'Detergent Powder',
+  category: 'Household',
+  price: 2500
+}
+{
+  name: "Men's Sneakers",
+  category: 'Clothing',
+  price: 18000
+}
+{
+  name: "Women's Handbag",
+  category: 'Clothing',
+  price: 25000
+}
+
+db.products.updateMany({ category: "Clothing" }, { $mul: { price: 0.85 } })
+
+
+db.orders.updateMany({ status: "delivered" }, { $currentDate: { completedAt: true } })
+
+
+db.products.updateMany(
+  { $expr: { $gte: [ { $avg: "$ratings" }, 4.5 ] } },
+  { $addToSet: { tags: "loyalty_reward" } }
+)
+
+
+db.products.updateMany({}, { $pull: { ratings: { $lt: 2 } } })
+
+
+db.products.updateMany({ stock: 0 }, { $set: { isAvailable: false, restockNote: "Needs restock" } })
+
+
+db.orders.updateMany(
+  {},
+  { $mul: { "items.$[elem].unitPrice": 1.05 } },
+  { arrayFilters: [ { "elem.unitPrice": { $lt: 1000 } } ] }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+ecommerceDB
+
+
+
+31. $in checks if a field matches ANY value in a list (e.g., find products in categories ["Groceries","Clothing"]).  
+$all ensures an array contains ALL specified values (e.g., find products tagged with BOTH "wireless" and "premium").  
+
+32. $elemMatch is important because it ensures multiple conditions apply to the same array element. Without it, MongoDB might match conditions across different elements incorrectly.  
+
+33. $push always adds a new element to an array, even if it exists. $addToSet adds only if the element is not already present. Use $push for logs/history, and $addToSet for unique tags or labels.
+
+
+

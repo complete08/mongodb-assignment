@@ -1,0 +1,548 @@
+use hospital_db
+
+
+db.createCollection("patients")
+db.createCollection("doctors")
+db.createCollection("wards")
+db.createCollection("prescriptions")
+
+
+db.createCollection("event_log", { capped:true, size:20*1024*1024, max:2000 })
+
+
+db.createCollection("appointments", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["patient_name","doctor_name","date","status"],
+      properties: {
+        patient_name: { bsonType: "string" },
+        doctor_name: { bsonType: "string" },
+        date: { bsonType: "date" },
+        status: { bsonType: "string" }
+      }
+    }
+  }
+})
+
+
+db.getCollectionNames()
+switched to db hospital_db
+
+db.patients.insertMany([
+  { name:"John Doe", age:45, gender:"M", blood_type:"O+", diagnosis:"Malaria", ward:"Ward A", admitted:true, joined:new Date() },
+  { name:"Jane Doe", age:30, gender:"F", blood_type:"A+", diagnosis:"Diabetes", ward:"Ward B", admitted:true, joined:new Date() },
+  
+])
+
+
+db.doctors.insertMany([
+  { name:"Dr. Smith", specialization:"Cardiology", years_exp:10, available:true, rating:4.8, patients_seen:120 },
+  { name:"Dr. Adams", specialization:"Neurology", years_exp:7, available:false, rating:4.5, patients_seen:90 },
+  
+])
+
+
+db.wards.insertMany([
+  { name:"Ward A", capacity:20, current_occupancy:15, floor:1, type:"General" },
+  { name:"Ward B", capacity:30, current_occupancy:25, floor:2, type:"ICU" },
+  
+])
+
+
+db.patients.find({ admitted:true }, { name:1, diagnosis:1, ward:1 })
+db.doctors.findOne({}, { sort:{ rating:-1 } })
+db.doctors.countDocuments({ available:true })
+db.patients.distinct("blood_type")
+db.patients.find({ admitted:true }).sort({ age:-1 }).limit(3)
+db.doctors.find().forEach(doc => print("Doctor:", doc.name, "— Specialization:", doc.specialization))
+Doctor:
+Dr. Smith
+— Specialization:
+Cardiology
+Doctor:
+Dr. Adams
+— Specialization:
+Neurology
+db.patients.updateOne({ name:"John Doe" }, { $set:{ admitted:false, discharge_date:new Date() } })
+db.doctors.updateMany({ available:true }, { $inc:{ patients_seen:1 } })
+db.wards.replaceOne({ name:"Ward A" }, { name:"Ward A", capacity:25, current_occupancy:10, floor:1, type:"ICU" })
+db.patients.findOneAndUpdate({ diagnosis:"Malaria" }, { $set:{ priority:"high", updated:new Date() } })
+db.patients.deleteOne({ name:"Jane Doe" })
+db.patients.bulkWrite([
+  { insertOne:{ document:{ name:"New Patient", age:30 } } },
+  { updateOne:{ filter:{ name:"John Doe" }, update:{ $set:{ admitted:true } } } },
+  { deleteOne:{ filter:{ name:"Temp Patient" } } },
+  { updateMany:{ filter:{ admitted:true }, update:{ $set:{ checked:true } } } }
+])
+{
+  acknowledged: true,
+  insertedCount: 1,
+  insertedIds: {
+    '0': ObjectId('6a23ae6a02d7fbca7160ef3a')
+  },
+  matchedCount: 2,
+  modifiedCount: 2,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+db.patients.createIndex({ diagnosis:1 })
+db.doctors.createIndex({ specialization:1, available:1 })
+db.patients.createIndex({ name:"text" })
+db.patients.getIndexes()
+db.doctors.getIndexes()
+db.patients.find({ diagnosis:"Malaria" }).explain("executionStats")
+db.patients.dropIndex("diagnosis_1")
+db.patients.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  {
+    v: 2,
+    key: { _fts: 'text', _ftsx: 1 },
+    name: 'name_text',
+    weights: { name: 1 },
+    default_language: 'english',
+    language_override: 'language',
+    textIndexVersion: 3
+  }
+]
+db.getName()
+db.getCollectionNames()
+db.stats(1024)
+db.createCollection("temp_data")
+db.temp_data.drop()
+db.serverStatus().connections
+db.printCollectionStats()
+patients
+{
+      'page deltas rejected due to multiblock reconciliation': 0,
+      'page deltas rejected due to non-single page in previous reconciliation': 0,
+      'page deltas rejected due to size threshold': 0,
+      'page deltas rejected due to zero entries': 0,
+      'page deltas rejected: build function returned false (disabled, in-memory split, or internal page constraints not met)': 0,
+      'page reconciliation calls': 4,
+      'page reconciliation calls for eviction': 0,
+      'page reconciliation calls for pages between 1 and 10MB': 0,
+      'page reconciliation calls for pages between 10 and 100MB': 0,
+      'page reconciliation calls for pages between 100MB and 1GB': 0,
+      'page reconciliation calls for pages over 1GB': 0,
+      'pages deleted': 0,
+      'pages eligible for delta generation': 0,
+      'pages written including an aggregated newest start durable timestamp': 0,
+      'pages written including an aggregated newest stop durable timestamp': 0,
+      'pages written including an aggregated newest stop timestamp': 0,
+      'pages written including an aggregated newest stop transaction ID': 0,
+      'pages written including an aggregated newest transaction ID': 0,
+      'pages written including an aggregated oldest start timestamp': 0,
+      'pages written including an aggregated prepare': 0,
+      'pages written including at least one prepare state': 0,
+      'pages written including at least one start durable timestamp': 0,
+      'pages written including at least one start timestamp': 0,
+      'pages written including at least one start transaction ID': 0,
+      'pages written including at least one stop durable timestamp': 0,
+      'pages written including at least one stop timestamp': 0,
+      'pages written including at least one stop transaction ID': 0,
+      'pages written with at least one internal page delta': 0,
+      'pages written with at least one leaf page delta': 0,
+      'records written including a prepare state': 0,
+      'records written including a start durable timestamp': 0,
+      'records written including a start timestamp': 0,
+      'records written including a start transaction ID': 0,
+      'records written including a stop durable timestamp': 0,
+      'records written including a stop timestamp': 0,
+      'records written including a stop transaction ID': 0,
+      'writes skipped in disaggregated storage': 0
+    },
+    session: {
+      'object compaction': 0
+    },
+    transaction: {
+      'a reader raced with a prepared transaction commit and skipped an update or updates': 0,
+      'number of times overflow removed value is read': 0,
+      'race to read prepared update retry': 0,
+      'rollback to stable applied btrees': 0,
+      'rollback to stable history store keys that would have been swept in non-dryrun mode': 0,
+      'rollback to stable history store records with stop timestamps older than newer records': 0,
+      'rollback to stable inconsistent checkpoint': 0,
+      'rollback to stable keys removed': 0,
+      'rollback to stable keys restored': 0,
+      'rollback to stable keys that would have been removed in non-dryrun mode': 0,
+      'rollback to stable keys that would have been restored in non-dryrun mode': 0,
+      'rollback to stable restored tombstones from history store': 0,
+      'rollback to stable restored updates from history store': 0,
+      'rollback to stable skipped btrees': 0,
+      'rollback to stable skipping delete rle': 0,
+      'rollback to stable skipping stable rle': 0,
+      'rollback to stable sweeping history store keys': 0,
+      'rollback to stable tombstones from history store that would have been restored in non-dryrun mode': 0,
+      'rollback to stable updates from history store that would have been restored in non-dryrun mode': 0,
+      'rollback to stable updates removed from history store': 0,
+      'rollback to stable updates that would have been removed from history store in non-dryrun mode': 0,
+      'update conflicts': 0
+    }
+  },
+  sharded: false,
+  size: 273,
+  count: 2,
+  numOrphanDocs: 0,
+  storageSize: 36864,
+  totalIndexSize: 57344,
+  totalSize: 94208,
+  indexSizes: {
+    _id_: 36864,
+    name_text: 20480
+  },
+  avgObjSize: 136,
+  ns: 'hospital_db.patients',
+  nindexes: 2,
+  scaleFactor: 1
+}
+doctors
+{
+      'page deltas rejected due to non-single page in previous reconciliation': 0,
+      'page deltas rejected due to size threshold': 0,
+      'page deltas rejected due to zero entries': 0,
+      'page deltas rejected: build function returned false (disabled, in-memory split, or internal page constraints not met)': 0,
+      'page reconciliation calls': 4,
+      'page reconciliation calls for eviction': 0,
+      'page reconciliation calls for pages between 1 and 10MB': 0,
+      'page reconciliation calls for pages between 10 and 100MB': 0,
+      'page reconciliation calls for pages between 100MB and 1GB': 0,
+      'page reconciliation calls for pages over 1GB': 0,
+      'pages deleted': 0,
+      'pages eligible for delta generation': 0,
+      'pages written including an aggregated newest start durable timestamp': 0,
+      'pages written including an aggregated newest stop durable timestamp': 0,
+      'pages written including an aggregated newest stop timestamp': 0,
+      'pages written including an aggregated newest stop transaction ID': 0,
+      'pages written including an aggregated newest transaction ID': 0,
+      'pages written including an aggregated oldest start timestamp': 0,
+      'pages written including an aggregated prepare': 0,
+      'pages written including at least one prepare state': 0,
+      'pages written including at least one start durable timestamp': 0,
+      'pages written including at least one start timestamp': 0,
+      'pages written including at least one start transaction ID': 0,
+      'pages written including at least one stop durable timestamp': 0,
+      'pages written including at least one stop timestamp': 0,
+      'pages written including at least one stop transaction ID': 0,
+      'pages written with at least one internal page delta': 0,
+      'pages written with at least one leaf page delta': 0,
+      'records written including a prepare state': 0,
+      'records written including a start durable timestamp': 0,
+      'records written including a start timestamp': 0,
+      'records written including a start transaction ID': 0,
+      'records written including a stop durable timestamp': 0,
+      'records written including a stop timestamp': 0,
+      'records written including a stop transaction ID': 0,
+      'writes skipped in disaggregated storage': 0
+    },
+    session: {
+      'object compaction': 0
+    },
+    transaction: {
+      'a reader raced with a prepared transaction commit and skipped an update or updates': 0,
+      'number of times overflow removed value is read': 0,
+      'race to read prepared update retry': 0,
+      'rollback to stable applied btrees': 0,
+      'rollback to stable history store keys that would have been swept in non-dryrun mode': 0,
+      'rollback to stable history store records with stop timestamps older than newer records': 0,
+      'rollback to stable inconsistent checkpoint': 0,
+      'rollback to stable keys removed': 0,
+      'rollback to stable keys restored': 0,
+      'rollback to stable keys that would have been removed in non-dryrun mode': 0,
+      'rollback to stable keys that would have been restored in non-dryrun mode': 0,
+      'rollback to stable restored tombstones from history store': 0,
+      'rollback to stable restored updates from history store': 0,
+      'rollback to stable skipped btrees': 0,
+      'rollback to stable skipping delete rle': 0,
+      'rollback to stable skipping stable rle': 0,
+      'rollback to stable sweeping history store keys': 0,
+      'rollback to stable tombstones from history store that would have been restored in non-dryrun mode': 0,
+      'rollback to stable updates from history store that would have been restored in non-dryrun mode': 0,
+      'rollback to stable updates removed from history store': 0,
+      'rollback to stable updates that would have been removed from history store in non-dryrun mode': 0,
+      'update conflicts': 0
+    }
+  },
+  sharded: false,
+  size: 269,
+  count: 2,
+  numOrphanDocs: 0,
+  storageSize: 36864,
+  totalIndexSize: 40960,
+  totalSize: 77824,
+  indexSizes: {
+    _id_: 20480,
+    specialization_1_available_1: 20480
+  },
+  avgObjSize: 134,
+  ns: 'hospital_db.doctors',
+  nindexes: 2,
+  scaleFactor: 1
+}
+wards
+{
+      'page deltas rejected due to max consecutive limit': 0,
+      'page deltas rejected due to multiblock reconciliation': 0,
+      'page deltas rejected due to non-single page in previous reconciliation': 0,
+      'page deltas rejected due to size threshold': 0,
+      'page deltas rejected due to zero entries': 0,
+      'page deltas rejected: build function returned false (disabled, in-memory split, or internal page constraints not met)': 0,
+      'page reconciliation calls': 4,
+      'page reconciliation calls for eviction': 0,
+      'page reconciliation calls for pages between 1 and 10MB': 0,
+      'page reconciliation calls for pages between 10 and 100MB': 0,
+      'page reconciliation calls for pages between 100MB and 1GB': 0,
+      'page reconciliation calls for pages over 1GB': 0,
+      'pages deleted': 0,
+      'pages eligible for delta generation': 0,
+      'pages written including an aggregated newest start durable timestamp': 0,
+      'pages written including an aggregated newest stop durable timestamp': 0,
+      'pages written including an aggregated newest stop timestamp': 0,
+      'pages written including an aggregated newest stop transaction ID': 0,
+      'pages written including an aggregated newest transaction ID': 0,
+      'pages written including an aggregated oldest start timestamp': 0,
+      'pages written including an aggregated prepare': 0,
+      'pages written including at least one prepare state': 0,
+      'pages written including at least one start durable timestamp': 0,
+      'pages written including at least one start timestamp': 0,
+      'pages written including at least one start transaction ID': 0,
+      'pages written including at least one stop durable timestamp': 0,
+      'pages written including at least one stop timestamp': 0,
+      'pages written including at least one stop transaction ID': 0,
+      'pages written with at least one internal page delta': 0,
+      'pages written with at least one leaf page delta': 0,
+      'records written including a prepare state': 0,
+      'records written including a start durable timestamp': 0,
+      'records written including a start timestamp': 0,
+      'records written including a start transaction ID': 0,
+      'records written including a stop durable timestamp': 0,
+      'records written including a stop timestamp': 0,
+      'records written including a stop transaction ID': 0,
+      'writes skipped in disaggregated storage': 0
+    },
+    session: {
+      'object compaction': 0
+    },
+    transaction: {
+      'a reader raced with a prepared transaction commit and skipped an update or updates': 0,
+      'number of times overflow removed value is read': 0,
+      'race to read prepared update retry': 0,
+      'rollback to stable applied btrees': 0,
+      'rollback to stable history store keys that would have been swept in non-dryrun mode': 0,
+      'rollback to stable history store records with stop timestamps older than newer records': 0,
+      'rollback to stable inconsistent checkpoint': 0,
+      'rollback to stable keys removed': 0,
+      'rollback to stable keys restored': 0,
+      'rollback to stable keys that would have been removed in non-dryrun mode': 0,
+      'rollback to stable keys that would have been restored in non-dryrun mode': 0,
+      'rollback to stable restored tombstones from history store': 0,
+      'rollback to stable restored updates from history store': 0,
+      'rollback to stable skipped btrees': 0,
+      'rollback to stable skipping delete rle': 0,
+      'rollback to stable skipping stable rle': 0,
+      'rollback to stable sweeping history store keys': 0,
+      'rollback to stable tombstones from history store that would have been restored in non-dryrun mode': 0,
+      'rollback to stable updates from history store that would have been restored in non-dryrun mode': 0,
+      'rollback to stable updates removed from history store': 0,
+      'rollback to stable updates that would have been removed from history store in non-dryrun mode': 0,
+      'update conflicts': 0
+    }
+  },
+  sharded: false,
+  size: 202,
+  count: 2,
+  numOrphanDocs: 0,
+  storageSize: 36864,
+  totalIndexSize: 20480,
+  totalSize: 57344,
+  indexSizes: {
+    _id_: 20480
+  },
+  avgObjSize: 101,
+  ns: 'hospital_db.wards',
+  nindexes: 1,
+  scaleFactor: 1
+}
+db.createUser({ user:"patient_app", pwd:"patient123", roles:[{ role:"read", db:"hospital_db" }] })
+db.createUser({ user:"nurse_app", pwd:"nurse123", roles:[{ role:"readWrite", db:"hospital_db" }] })
+db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+
+show users
+
+db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+db.updateUser("patient_app", { pwd:"newpass123" })
+db.revokeRolesFromUser("hospital_admin", [{ role:"backup", db:"admin" }])
+db.dropUser("patient_app")
+
+show users
+SyntaxError: Missing semicolon. (5:4)
+
+  3 | db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+  4 |
+> 5 | show users
+    |     ^
+  6 |
+  7 | db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+  8 | db.updateUser("patient_app", { pwd:"newpass123" })
+db.createUser({ user:"patient_app", pwd:"patient123", roles:[{ role:"read", db:"hospital_db" }] })
+db.createUser({ user:"nurse_app", pwd:"nurse123", roles:[{ role:"readWrite", db:"hospital_db" }] })
+db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+
+show users
+
+db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+db.updateUser("patient_app", { pwd:"newpass123" })
+db.revokeRolesFromUser("hospital_admin", [{ role:"backup", db:"admin" }])
+db.dropUser("patient_app")
+
+show users;
+SyntaxError: Missing semicolon. (5:4)
+
+  3 | db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+  4 |
+> 5 | show users
+    |     ^
+  6 |
+  7 | db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+  8 | db.updateUser("patient_app", { pwd:"newpass123" })
+db.createUser({ user:"patient_app", pwd:"patient123", roles:[{ role:"read", db:"hospital_db" }] })
+db.createUser({ user:"nurse_app", pwd:"nurse123", roles:[{ role:"readWrite", db:"hospital_db" }] })
+db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+
+show users
+
+db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+db.updateUser("patient_app", { pwd:"newpass123" })
+db.revokeRolesFromUser("hospital_admin", [{ role:"backup", db:"admin" }])
+db.dropUser("patient_app")
+
+show users()
+SyntaxError: Missing semicolon. (5:4)
+
+  3 | db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+  4 |
+> 5 | show users
+    |     ^
+  6 |
+  7 | db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+  8 | db.updateUser("patient_app", { pwd:"newpass123" })
+db.createUser({ user:"patient_app", pwd:"patient123", roles:[{ role:"read", db:"hospital_db" }] });
+db.createUser({ user:"nurse_app", pwd:"nurse123", roles:[{ role:"readWrite", db:"hospital_db" }] });
+db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] });
+
+show users
+
+db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }]);
+db.updateUser("patient_app", { pwd:"newpass123" });
+db.revokeRolesFromUser("hospital_admin", [{ role:"backup", db:"admin" }]);
+db.dropUser("patient_app");
+
+show users;
+SyntaxError: Missing semicolon. (5:4)
+
+  3 | db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] });
+  4 |
+> 5 | show users
+    |     ^
+  6 |
+  7 | db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }]);
+  8 | db.updateUser("patient_app", { pwd:"newpass123" });
+db.createRole({
+  role:"prescriptionWriter",
+  privileges:[
+    { resource:{ db:"hospital_db", collection:"prescriptions" }, actions:["insert","update"] },
+    { resource:{ db:"hospital_db", collection:"patients" }, actions:["find"] }
+  ],
+  roles:[]
+})
+
+db.createRole({
+  role:"wardManager",
+  privileges:[
+    { resource:{ db:"hospital_db", collection:"wards" }, actions:["find","insert","update","remove"] }
+  ],
+  roles:[]
+})
+
+show roles
+
+db.grantRolesToUser("nurse_app", ["prescriptionWriter"])
+db.grantPrivilegesToRole("wardManager", [
+  { resource:{ db:"hospital_db", collection:"wards" }, actions:["count"] }
+])
+
+db.getRole("wardManager", { showPrivileges:true })
+db.dropRole("wardManager")
+SyntaxError: Missing semicolon. (18:4)
+
+  16 | })
+  17 |
+> 18 | show roles
+     |     ^
+  19 |
+  20 | db.grantRolesToUser("nurse_app", ["prescriptionWriter"])
+  21 | db.grantPrivilegesToRole("wardManager", [
+
+db.createUser({ user:"patient_app", pwd:"patient123", roles:[{ role:"read", db:"hospital_db" }] })
+db.createUser({ user:"nurse_app", pwd:"nurse123", roles:[{ role:"readWrite", db:"hospital_db" }] })
+db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] })
+
+
+show users
+
+
+db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+
+
+db.updateUser("patient_app", { pwd:"newpass123" })
+db.revokeRolesFromUser("hospital_admin", [{ role:"backup", db:"admin" }])
+
+
+db.dropUser("patient_app")
+
+
+show users
+SyntaxError: Missing semicolon. (7:4)
+
+   5 |
+   6 |
+>  7 | show users
+     |     ^
+   8 |
+   9 |
+  10 | db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }])
+
+db.createUser({ user:"patient_app", pwd:"patient123", roles:[{ role:"read", db:"hospital_db" }] });
+db.createUser({ user:"nurse_app", pwd:"nurse123", roles:[{ role:"readWrite", db:"hospital_db" }] });
+db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] });
+
+show users;
+
+
+db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }]);
+
+
+db.updateUser("patient_app", { pwd:"newpass123" });
+
+
+db.revokeRolesFromUser("hospital_admin", [{ role:"backup", db:"admin" }]);
+
+
+db.dropUser("patient_app");
+
+
+show users;
+SyntaxError: Missing semicolon. (6:4)
+
+  4 | db.createUser({ user:"hospital_admin", pwd:"admin123", roles:[{ role:"dbOwner", db:"hospital_db" }] });
+  5 |
+> 6 | show users;
+    |     ^
+  7 |
+  8 |
+  9 | db.grantRolesToUser("hospital_admin", [{ role:"backup", db:"admin" }]);
+hospital_db
+
+

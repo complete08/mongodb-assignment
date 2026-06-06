@@ -1,0 +1,485 @@
+use academic_db;
+
+db.createCollection("results");
+db.createCollection("lecturers");
+switched to db academic_db;
+db.results.insertMany([
+  {
+    student_name: "Ada Obi",
+    matric_no: "CSC001",
+    department: "Computer Science",
+    level: 400,
+    gender: "Female",
+    courses: [
+      { code: "CSC401", title: "Database Systems", score: 85, grade: "A" },
+      { code: "CSC402", title: "AI Concepts", score: 78, grade: "B" }
+    ],
+    session: "2023/2024",
+    cgpa: 4.6,
+    active: true,
+    state_of_origin: "Enugu",
+    enrolled_date: ISODate("2021-10-01")
+  },
+  {
+    student_name: "John Musa",
+    matric_no: "MTH002",
+    department: "Mathematics",
+    level: 300,
+    gender: "Male",
+    courses: [
+      { code: "MTH301", title: "Algebra", score: 72, grade: "B" },
+      { code: "MTH302", title: "Statistics", score: 65, grade: "C" }
+    ],
+    session: "2023/2024",
+    cgpa: 3.4,
+    active: true,
+    state_of_origin: "Kaduna",
+    enrolled_date: ISODate("2022-09-15")
+  },
+  {
+    student_name: "Ngozi Okafor",
+    matric_no: "ENG003",
+    department: "English",
+    level: 200,
+    gender: "Female",
+    courses: [
+      { code: "ENG201", title: "Literature", score: 80, grade: "A" },
+      { code: "ENG202", title: "Grammar", score: 70, grade: "B" }
+    ],
+    session: "2023/2024",
+    cgpa: 3.8,
+    active: false,
+    state_of_origin: "Anambra",
+    enrolled_date: ISODate("2023-01-10")
+  }
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a23a7d8b5f2a1b95ddf9189'),
+    '1': ObjectId('6a23a7d8b5f2a1b95ddf918a'),
+    '2': ObjectId('6a23a7d8b5f2a1b95ddf918b')
+  }
+}
+db.lecturers.insertMany([
+  {
+    name: "Dr. Okeke",
+    dept: "Computer Science",
+    courses_taught: ["CSC401","CSC402"],
+    rank: "Senior Lecturer"
+  },
+  {
+    name: "Prof. Musa",
+    dept: "Mathematics",
+    courses_taught: ["MTH301","MTH302"],
+    rank: "Professor"
+  },
+  {
+    name: "Dr. Bello",
+    dept: "English",
+    courses_taught: ["ENG201","ENG202"],
+    rank: "Lecturer I"
+  }
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a23a7f7b5f2a1b95ddf918c'),
+    '1': ObjectId('6a23a7f7b5f2a1b95ddf918d'),
+    '2': ObjectId('6a23a7f7b5f2a1b95ddf918e')
+  }
+}
+
+db.results.aggregate([
+  { $match: { level: 400, active: true, department: "Computer Science" } }
+]);
+
+
+db.results.aggregate([
+  { $sort: { cgpa: -1 } },
+  { $limit: 5 }
+]);
+
+
+db.results.aggregate([
+  { $group: { _id: "$department", count: { $sum: 1 } } },
+  { $sort: { count: -1 } }
+]);
+
+
+db.results.aggregate([
+  { $group: { _id: "$department", avgCGPA: { $avg: "$cgpa" } } },
+  { $sort: { avgCGPA: -1 } }
+]);
+
+
+db.results.aggregate([
+  { $sort: { student_name: 1 } },
+  { $skip: 5 },
+  { $limit: 5 }
+]);
+
+db.results.aggregate([
+  { $unwind: "$courses" },
+  { $group: { _id: "$courses.code", count: { $sum: 1 } } }
+]);
+
+
+db.results.aggregate([
+  { $unwind: "$courses" },
+  { $group: { _id: "$courses.code", avgScore: { $avg: "$courses.score" } } }
+]);
+
+
+db.results.aggregate([
+  { $addFields: { courseCount: { $size: "$courses" } } }
+]);
+{
+  _id: ObjectId('6a23a7d8b5f2a1b95ddf9189'),
+  student_name: 'Ada Obi',
+  matric_no: 'CSC001',
+  department: 'Computer Science',
+  level: 400,
+  gender: 'Female',
+  courses: [
+    {
+      code: 'CSC401',
+      title: 'Database Systems',
+      score: 85,
+      grade: 'A'
+    },
+    {
+      code: 'CSC402',
+      title: 'AI Concepts',
+      score: 78,
+      grade: 'B'
+    }
+  ],
+  session: '2023/2024',
+  cgpa: 4.6,
+  active: true,
+  state_of_origin: 'Enugu',
+  enrolled_date: 2021-10-01T00:00:00.000Z,
+  courseCount: 2
+}
+{
+  _id: ObjectId('6a23a7d8b5f2a1b95ddf918a'),
+  student_name: 'John Musa',
+  matric_no: 'MTH002',
+  department: 'Mathematics',
+  level: 300,
+  gender: 'Male',
+  courses: [
+    {
+      code: 'MTH301',
+      title: 'Algebra',
+      score: 72,
+      grade: 'B'
+    },
+    {
+      code: 'MTH302',
+      title: 'Statistics',
+      score: 65,
+      grade: 'C'
+    }
+  ],
+  session: '2023/2024',
+  cgpa: 3.4,
+  active: true,
+  state_of_origin: 'Kaduna',
+  enrolled_date: 2022-09-15T00:00:00.000Z,
+  courseCount: 2
+}
+{
+  _id: ObjectId('6a23a7d8b5f2a1b95ddf918b'),
+  student_name: 'Ngozi Okafor',
+  matric_no: 'ENG003',
+  department: 'English',
+  level: 200,
+  gender: 'Female',
+  courses: [
+    {
+      code: 'ENG201',
+      title: 'Literature',
+      score: 80,
+      grade: 'A'
+    },
+    {
+      code: 'ENG202',
+      title: 'Grammar',
+      score: 70,
+      grade: 'B'
+    }
+  ],
+  session: '2023/2024',
+  cgpa: 3.8,
+  active: false,
+  state_of_origin: 'Anambra',
+  enrolled_date: 2023-01-10T00:00:00.000Z,
+  courseCount: 2
+}
+
+db.results.aggregate([
+  { $addFields: {
+      scholarship_amount: {
+        $switch: {
+          branches: [
+            { case: { $gte: ["$cgpa", 4.5] }, then: 50000 },
+            { case: { $gte: ["$cgpa", 3.5] }, then: 25000 }
+          ],
+          default: 0
+        }
+      }
+  }}
+]);
+
+
+db.results.aggregate([
+  { $addFields: {
+      ID_label: {
+        $concat: [
+          { $toUpper: { $substr: ["$department", 0, 3] } },
+          "-", "$matric_no"
+        ]
+      }
+  }}
+]);
+
+
+db.results.aggregate([
+  { $addFields: {
+      joinYear: { $year: "$enrolled_date" },
+      joinMonth: { $month: "$enrolled_date" }
+  }},
+  { $group: { _id: "$joinYear", count: { $sum: 1 } } }
+]);
+
+
+db.results.aggregate([
+  { $addFields: {
+      standing: {
+        $switch: {
+          branches: [
+            { case: { $gte: ["$cgpa", 4.5] }, then: "First Class" },
+            { case: { $gte: ["$cgpa", 3.5] }, then: "Second Class Upper" },
+            { case: { $gte: ["$cgpa", 2.4] }, then: "Second Class Lower" },
+            { case: { $gte: ["$cgpa", 1.5] }, then: "Third Class" }
+          ],
+          default: "Pass"
+        }
+      }
+  }}
+]);
+{
+  _id: ObjectId('6a23a7d8b5f2a1b95ddf9189'),
+  student_name: 'Ada Obi',
+  matric_no: 'CSC001',
+  department: 'Computer Science',
+  level: 400,
+  gender: 'Female',
+  courses: [
+    {
+      code: 'CSC401',
+      title: 'Database Systems',
+      score: 85,
+      grade: 'A'
+    },
+    {
+      code: 'CSC402',
+      title: 'AI Concepts',
+      score: 78,
+      grade: 'B'
+    }
+  ],
+  session: '2023/2024',
+  cgpa: 4.6,
+  active: true,
+  state_of_origin: 'Enugu',
+  enrolled_date: 2021-10-01T00:00:00.000Z,
+  standing: 'First Class'
+}
+{
+  _id: ObjectId('6a23a7d8b5f2a1b95ddf918a'),
+  student_name: 'John Musa',
+  matric_no: 'MTH002',
+  department: 'Mathematics',
+  level: 300,
+  gender: 'Male',
+  courses: [
+    {
+      code: 'MTH301',
+      title: 'Algebra',
+      score: 72,
+      grade: 'B'
+    },
+    {
+      code: 'MTH302',
+      title: 'Statistics',
+      score: 65,
+      grade: 'C'
+    }
+  ],
+  session: '2023/2024',
+  cgpa: 3.4,
+  active: true,
+  state_of_origin: 'Kaduna',
+  enrolled_date: 2022-09-15T00:00:00.000Z,
+  standing: 'Second Class Lower'
+}
+{
+  _id: ObjectId('6a23a7d8b5f2a1b95ddf918b'),
+  student_name: 'Ngozi Okafor',
+  matric_no: 'ENG003',
+  department: 'English',
+  level: 200,
+  gender: 'Female',
+  courses: [
+    {
+      code: 'ENG201',
+      title: 'Literature',
+      score: 80,
+      grade: 'A'
+    },
+    {
+      code: 'ENG202',
+      title: 'Grammar',
+      score: 70,
+      grade: 'B'
+    }
+  ],
+  session: '2023/2024',
+  cgpa: 3.8,
+  active: false,
+  state_of_origin: 'Anambra',
+  enrolled_date: 2023-01-10T00:00:00.000Z,
+  standing: 'Second Class Upper'
+}
+
+db.results.aggregate([
+  { $lookup: {
+      from: "lecturers",
+      localField: "department",
+      foreignField: "dept",
+      as: "lecturer_info"
+  }}
+]);
+
+
+db.results.aggregate([
+  { $facet: {
+      byDepartment: [
+        { $group: { _id: "$department", count: { $sum: 1 }, avgCGPA: { $avg: "$cgpa" } } }
+      ],
+      byStanding: [
+        { $group: { _id: "$standing", count: { $sum: 1 } } }
+      ],
+      topStudents: [
+        { $sort: { cgpa: -1 } },
+        { $limit: 3 }
+      ],
+      genderDistribution: [
+        { $group: { _id: "$gender", count: { $sum: 1 } } }
+      ]
+  }}
+]);
+{
+      cgpa: 4.6,
+      active: true,
+      state_of_origin: 'Enugu',
+      enrolled_date: 2021-10-01T00:00:00.000Z
+    },
+    {
+      _id: ObjectId('6a23a7d8b5f2a1b95ddf918b'),
+      student_name: 'Ngozi Okafor',
+      matric_no: 'ENG003',
+      department: 'English',
+      level: 200,
+      gender: 'Female',
+      courses: [
+        {
+          code: 'ENG201',
+          title: 'Literature',
+          score: 80,
+          grade: 'A'
+        },
+        {
+          code: 'ENG202',
+          title: 'Grammar',
+          score: 70,
+          grade: 'B'
+        }
+      ],
+      session: '2023/2024',
+      cgpa: 3.8,
+      active: false,
+      state_of_origin: 'Anambra',
+      enrolled_date: 2023-01-10T00:00:00.000Z
+    },
+    {
+      _id: ObjectId('6a23a7d8b5f2a1b95ddf918a'),
+      student_name: 'John Musa',
+      matric_no: 'MTH002',
+      department: 'Mathematics',
+      level: 300,
+      gender: 'Male',
+      courses: [
+        {
+          code: 'MTH301',
+          title: 'Algebra',
+          score: 72,
+          grade: 'B'
+        },
+        {
+          code: 'MTH302',
+          title: 'Statistics',
+          score: 65,
+          grade: 'C'
+        }
+      ],
+      session: '2023/2024',
+      cgpa: 3.4,
+      active: true,
+      state_of_origin: 'Kaduna',
+      enrolled_date: 2022-09-15T00:00:00.000Z
+    }
+  ],
+  genderDistribution: [
+    {
+      _id: 'Female',
+      count: 2
+    },
+    {
+      _id: 'Male',
+      count: 1
+    }
+  ]
+}
+db.results.aggregate([
+  { $group: {
+      _id: "$department",
+      avgCGPA: { $avg: "$cgpa" },
+      studentCount: { $sum: 1 }
+  }},
+  { $out: "dept_academic_summary" }
+]);
+
+
+db.dept_academic_summary.find();
+{
+  _id: 'Mathematics',
+  avgCGPA: 3.4,
+  studentCount: 1
+}
+{
+  _id: 'Computer Science',
+  avgCGPA: 4.6,
+  studentCount: 1
+}
+{
+  _id: 'English',
+  avgCGPA: 3.8,
+  studentCount: 1
+}
+academic_db;
+
+

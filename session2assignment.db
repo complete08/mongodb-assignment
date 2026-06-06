@@ -1,0 +1,215 @@
+use hospitalDB
+
+
+db.createCollection("patients", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["firstName", "lastName", "dob", "address", "medicalConditions"],
+      properties: {
+        firstName: { bsonType: "string" },
+        lastName: { bsonType: "string" },
+        dob: { bsonType: "date" },
+        address: {
+          bsonType: "object",
+          required: ["street", "city", "state", "zip"],
+          properties: {
+            street: { bsonType: "string" },
+            city: { bsonType: "string" },
+            state: { bsonType: "string" },
+            zip: { bsonType: "string" }
+          }
+        },
+        medicalConditions: { bsonType: "array", items: { bsonType: "string" } },
+        contactNumber: { bsonType: "string" }
+      }
+    }
+  }
+})
+
+
+db.createCollection("doctors", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["firstName", "lastName", "specialization", "yearsOfExperience", "availableDays"],
+      properties: {
+        firstName: { bsonType: "string" },
+        lastName: { bsonType: "string" },
+        specialization: { bsonType: "string" },
+        yearsOfExperience: { bsonType: "int" },
+        availableDays: { bsonType: "array", items: { bsonType: "string" } }
+      }
+    }
+  }
+})
+
+
+db.createCollection("appointments", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["patientId", "doctorId", "appointmentDate", "status"],
+      properties: {
+        patientId: { bsonType: "objectId" },
+        doctorId: { bsonType: "objectId" },
+        appointmentDate: { bsonType: "date" },
+        status: { bsonType: "string" }
+      }
+    }
+  }
+})
+
+
+db.createCollection("medications", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "dosage", "sideEffects"],
+      properties: {
+        name: { bsonType: "string" },
+        dosage: {
+          bsonType: "object",
+          required: ["amount", "unit"],
+          properties: {
+            amount: { bsonType: "double" },
+            unit: { bsonType: "string" }
+          }
+        },
+        sideEffects: { bsonType: "array", items: { bsonType: "string" } }
+      }
+    }
+  }
+})
+switched to db hospitalDB
+
+db.patients.insertMany([
+  {
+    firstName: "John", lastName: "Doe",
+    dob: new Date("1980-05-15"),
+    address: { street: "12 King St", city: "Benin", state: "Edo", zip: "300001" },
+    medicalConditions: ["diabetes", "hypertension"],
+    contactNumber: "08012345678"
+  },
+  {
+    firstName: "Mary", lastName: "Smith",
+    dob: new Date("1995-09-20"),
+    address: { street: "45 Queen Rd", city: "Benin", state: "Edo", zip: "300002" },
+    medicalConditions: ["asthma"],
+    contactNumber: "08087654321"
+  }
+  
+])
+
+
+db.doctors.insertMany([
+  { firstName: "Alice", lastName: "Brown", specialization: "Cardiology", yearsOfExperience: 10, availableDays: ["Monday","Wednesday","Friday"] },
+  { firstName: "David", lastName: "Lee", specialization: "Neurology", yearsOfExperience: 8, availableDays: ["Tuesday","Thursday"] },
+  { firstName: "Sarah", lastName: "Johnson", specialization: "Pediatrics", yearsOfExperience: 5, availableDays: ["Monday","Thursday"] },
+  { firstName: "Michael", lastName: "Green", specialization: "Orthopedics", yearsOfExperience: 12, availableDays: ["Wednesday","Saturday"] }
+])
+
+
+db.appointments.insertMany([
+  { patientId: ObjectId("..."), doctorId: ObjectId("..."), appointmentDate: new Date("2026-06-10"), status: "confirmed" },
+  { patientId: ObjectId("..."), doctorId: ObjectId("..."), appointmentDate: new Date("2026-05-25"), status: "pending" }
+  
+])
+
+
+db.medications.insertMany([
+  { name: "Paracetamol", dosage: { amount: 500, unit: "mg" }, sideEffects: ["nausea","drowsiness"] },
+  { name: "Ibuprofen", dosage: { amount: 200, unit: "mg" }, sideEffects: ["stomach upset"] }
+  
+])
+BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+
+db.patients.insertMany([
+  {
+    firstName: "John", lastName: "Doe",
+    dob: new Date("1980-05-15"),
+    address: { street: "12 King St", city: "Benin", state: "Edo", zip: "300001" },
+    medicalConditions: ["diabetes", "hypertension"],
+    contactNumber: "08012345678"
+  },
+  {
+    firstName: "Mary", lastName: "Smith",
+    dob: new Date("1995-09-20"),
+    address: { street: "45 Queen Rd", city: "Benin", state: "Edo", zip: "300002" },
+    medicalConditions: ["asthma"],
+    contactNumber: "08087654321"
+  }
+  
+])
+
+
+db.doctors.insertMany([
+  { firstName: "Alice", lastName: "Brown", specialization: "Cardiology", yearsOfExperience: 10, availableDays: ["Monday","Wednesday","Friday"] },
+  { firstName: "David", lastName: "Lee", specialization: "Neurology", yearsOfExperience: 8, availableDays: ["Tuesday","Thursday"] },
+  { firstName: "Sarah", lastName: "Johnson", specialization: "Pediatrics", yearsOfExperience: 5, availableDays: ["Monday","Thursday"] },
+  { firstName: "Michael", lastName: "Green", specialization: "Orthopedics", yearsOfExperience: 12, availableDays: ["Wednesday","Saturday"] }
+])
+
+
+db.appointments.insertMany([
+  { patientId: ObjectId("..."), doctorId: ObjectId("..."), appointmentDate: new Date("2026-06-10"), status: "confirmed" },
+  { patientId: ObjectId("..."), doctorId: ObjectId("..."), appointmentDate: new Date("2026-05-25"), status: "pending" }
+  
+])
+
+
+db.medications.insertMany([
+  { name: "Paracetamol", dosage: { amount: 500, unit: "mg" }, sideEffects: ["nausea","drowsiness"] },
+  { name: "Ibuprofen", dosage: { amount: 200, unit: "mg" }, sideEffects: ["stomach upset"] }
+  
+])
+BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+
+db.patients.find({ dob: { $lt: new Date("1986-01-01") } })
+
+
+db.appointments.find({ status: "confirmed", appointmentDate: { $gt: new Date() } })
+
+
+db.doctors.find({ specialization: { $in: ["Cardiology","Neurology"] } })
+
+
+db.patients.find({ medicalConditions: "diabetes" })
+
+
+db.patients.find().sort({ lastName: 1 }).limit(5)
+
+
+db.appointments.aggregate([
+  { $group: { _id: "$doctorId", totalAppointments: { $sum: 1 } } }
+])
+
+db.patients.updateOne({ firstName: "John" }, { $set: { contactNumber: "08099999999" } })
+
+
+db.patients.updateOne({ firstName: "Mary" }, { $push: { medicalConditions: "allergy" } })
+
+
+db.appointments.updateMany(
+  { appointmentDate: { $lt: new Date() } },
+  { $set: { status: "cancelled" } }
+)
+
+db.appointments.deleteMany({
+  status: "cancelled",
+  appointmentDate: { $lt: new Date(Date.now() - 30*24*60*60*1000) }
+})
+
+
+db.doctors.updateMany({}, { $inc: { yearsOfExperience: 1 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 16,
+  modifiedCount: 16,
+  upsertedCount: 0
+}
+hospitalDB
+Selection deleted
+
+

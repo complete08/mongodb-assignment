@@ -1,0 +1,765 @@
+use campus_db
+switched to db campus_db
+db.createUser({
+  user: "campus_student_app",
+  pwd: "student123",
+  roles: [{ role: "read", db: "campus_db" }]
+})
+
+db.createUser({
+  user: "campus_staff_app",
+  pwd: "staff123",
+  roles: [{ role: "readWrite", db: "campus_db" }]
+})
+
+db.createUser({
+  user: "campus_dba",
+  pwd: "dba123",
+  roles: [{ role: "dbOwner", db: "campus_db" }]
+})
+
+use admin
+db.createUser({
+  user: "campus_backup",
+  pwd: "backup123",
+  roles: [{ role: "backup", db: "admin" }]
+})
+SyntaxError: Missing semicolon. (19:3)
+
+  17 | })
+  18 |
+> 19 | use admin
+     |    ^
+  20 | db.createUser({
+  21 |   user: "campus_backup",
+  22 |   pwd: "backup123",
+db.createUser({
+  user: "campus_student_app",
+  pwd: "student123",
+  roles: [{ role: "read", db: "campus_db" }]
+});
+
+db.createUser({
+  user: "campus_staff_app",
+  pwd: "staff123",
+  roles: [{ role: "readWrite", db: "campus_db" }]
+});
+
+db.createUser({
+  user: "campus_dba",
+  pwd: "dba123",
+  roles: [{ role: "dbOwner", db: "campus_db" }]
+});
+
+use admin
+db.createUser({
+  user: "campus_backup",
+  pwd: "backup123",
+  roles: [{ role: "backup", db: "admin" }]
+});
+SyntaxError: Missing semicolon. (19:3)
+
+  17 | });
+  18 |
+> 19 | use admin
+     |    ^
+  20 | db.createUser({
+  21 |   user: "campus_backup",
+  22 |   pwd: "backup123",
+db.createUser({
+  user: "campus_student_app",
+  pwd: "student123",
+  roles: [{ role: "read", db: "campus_db" }]
+})
+
+db.createUser({
+  user: "campus_staff_app",
+  pwd: "staff123",
+  roles: [{ role: "readWrite", db: "campus_db" }]
+})
+
+db.createUser({
+  user: "campus_dba",
+  pwd: "dba123",
+  roles: [{ role: "dbOwner", db: "campus_db" }]
+})
+
+use admin
+db.createUser({
+  user: "campus_backup",
+  pwd: "backup123",
+  roles: [{ role: "backup", db: "admin" }]
+});
+SyntaxError: Missing semicolon. (19:3)
+
+  17 | })
+  18 |
+> 19 | use admin
+     |    ^
+  20 | db.createUser({
+  21 |   user: "campus_backup",
+  22 |   pwd: "backup123",
+db.createUser({
+  user: "campus_student_app",
+  pwd: "student123",
+  roles: [{ role: "read", db: "campus_db" }]
+})
+
+db.createUser({
+  user: "campus_staff_app",
+  pwd: "staff123",
+  roles: [{ role: "readWrite", db: "campus_db" }]
+})
+
+db.createUser({
+  user: "campus_dba",
+  pwd: "dba123",
+  roles: [{ role: "dbOwner", db: "campus_db" }]
+})
+
+
+db.createUser({
+  user: "campus_backup",
+  pwd: "backup123",
+  roles: [{ role: "backup", db: "admin" }]
+});
+{ ok: 1 }
+use campus_db
+show users
+already on db campus_db
+
+show users
+[
+  {
+    _id: 'campus_db.campus_backup',
+    userId: UUID('f3ad574e-ec96-4706-9a0c-5eee58c39a84'),
+    user: 'campus_backup',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'backup',
+        db: 'admin'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  },
+  {
+    _id: 'campus_db.campus_dba',
+    userId: UUID('7fe35006-a53b-46cd-9148-41966d717405'),
+    user: 'campus_dba',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'dbOwner',
+        db: 'campus_db'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  },
+  {
+    _id: 'campus_db.campus_staff_app',
+    userId: UUID('c694d0ab-8ad3-413b-b857-857b43e53d7d'),
+    user: 'campus_staff_app',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'readWrite',
+        db: 'campus_db'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  },
+  {
+    _id: 'campus_db.campus_student_app',
+    userId: UUID('499e1e14-e381-48aa-8f95-06aa6a1129b7'),
+    user: 'campus_student_app',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'read',
+        db: 'campus_db'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  }
+]
+db.updateUser("campus_student_app", {
+  roles: [
+    { role: "read", db: "campus_db" },
+    { role: "readWrite", db: "reports_db" }
+  ]
+})
+{ ok: 1 }
+db.changeUserPassword("campus_backup", "newBackupPwd")
+{ ok: 1 }
+db.updateUser("campus_student_app", {
+  roles: [{ role: "read", db: "campus_db" }]
+})
+{ ok: 1 }
+db.dropUser("campus_backup")
+{ ok: 1 }
+show users
+[
+  {
+    _id: 'campus_db.campus_dba',
+    userId: UUID('7fe35006-a53b-46cd-9148-41966d717405'),
+    user: 'campus_dba',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'dbOwner',
+        db: 'campus_db'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  },
+  {
+    _id: 'campus_db.campus_staff_app',
+    userId: UUID('c694d0ab-8ad3-413b-b857-857b43e53d7d'),
+    user: 'campus_staff_app',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'readWrite',
+        db: 'campus_db'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  },
+  {
+    _id: 'campus_db.campus_student_app',
+    userId: UUID('499e1e14-e381-48aa-8f95-06aa6a1129b7'),
+    user: 'campus_student_app',
+    db: 'campus_db',
+    roles: [
+      {
+        role: 'read',
+        db: 'campus_db'
+      }
+    ],
+    mechanisms: [
+      'SCRAM-SHA-1',
+      'SCRAM-SHA-256'
+    ]
+  }
+]
+db.createCollection("facilities")
+{ ok: 1 }
+db.facilities.insertMany([
+  { name: "Main Library", type: "Library", block: "A", capacity: 500, staff_count: 20, annual_budget: 200000, open_24h: true, rating: 4.2 },
+  { name: "Campus Clinic", type: "Clinic", block: "B", capacity: 100, staff_count: 15, annual_budget: 150000, open_24h: false, rating: 3.8 },
+  { name: "Engineering Lab", type: "Lab", block: "C", capacity: 80, staff_count: 12, annual_budget: 100000, open_24h: false, rating: 3.5 },
+  { name: "Science Lab", type: "Lab", block: "D", capacity: 120, staff_count: 18, annual_budget: 120000, open_24h: false, rating: 3.2 },
+  { name: "Student Cafeteria", type: "Cafeteria", block: "E", capacity: 200, staff_count: 25, annual_budget: 180000, open_24h: true, rating: 4.0 },
+  { name: "Main Hall", type: "Hall", block: "F", capacity: 1000, staff_count: 10, annual_budget: 250000, open_24h: false, rating: 4.1 },
+  { name: "Security Office", type: "Security", block: "G", capacity: 50, staff_count: 30, annual_budget: 90000, open_24h: true, rating: 3.9 },
+  { name: "IT Lab", type: "Lab", block: "H", capacity: 60, staff_count: 8, annual_budget: 95000, open_24h: false, rating: 2.8 },
+  { name: "Medical Hall", type: "Hall", block: "I", capacity: 400, staff_count: 15, annual_budget: 130000, open_24h: false, rating: 3.7 },
+  { name: "Law Library", type: "Library", block: "J", capacity: 300, staff_count: 14, annual_budget: 160000, open_24h: true, rating: 4.4 }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a23ab8537006142340a82a2'),
+    '1': ObjectId('6a23ab8537006142340a82a3'),
+    '2': ObjectId('6a23ab8537006142340a82a4'),
+    '3': ObjectId('6a23ab8537006142340a82a5'),
+    '4': ObjectId('6a23ab8537006142340a82a6'),
+    '5': ObjectId('6a23ab8537006142340a82a7'),
+    '6': ObjectId('6a23ab8537006142340a82a8'),
+    '7': ObjectId('6a23ab8537006142340a82a9'),
+    '8': ObjectId('6a23ab8537006142340a82aa'),
+    '9': ObjectId('6a23ab8537006142340a82ab')
+  }
+}
+db.facilities.updateMany({ type: "Lab" }, { $mul: { annual_budget: 1.2 } })
+db.facilities.updateOne({ name: "Main Library" }, { $set: { rating: 4.5 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.facilities.updateMany({ type: "Lab" }, { $mul: { annual_budget: 1.2 } })
+db.facilities.updateOne({ name: "Main Library" }, { $set: { rating: 4.5 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.facilities.deleteMany({ rating: { $lt: 3.0 } })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.runCommand({
+  findAndModify: "facilities",
+  query: {},
+  sort: { rating: 1 },
+  update: { $inc: { rating: 1 } },
+  new: true
+})
+{
+  lastErrorObject: { n: 1, updatedExisting: true },
+  value: {
+    _id: ObjectId('6a23ab8537006142340a82a5'),
+    name: 'Science Lab',
+    type: 'Lab',
+    block: 'D',
+    capacity: 120,
+    staff_count: 18,
+    annual_budget: 172800,
+    open_24h: false,
+    rating: 4.2
+  },
+  ok: 1
+}
+db.facilities.bulkWrite([
+  { insertOne: { document: { name: "New Hall", type: "Hall", block: "K", capacity: 250, staff_count: 12, annual_budget: 110000, open_24h: false, rating: 3.9 } } },
+  { updateOne: { filter: { name: "Campus Clinic" }, update: { $set: { staff_count: 18 } } } },
+  { updateMany: { filter: { type: "Lab" }, update: { $inc: { capacity: 50 } } } },
+  { replaceOne: { filter: { name: "Old Cafeteria" }, replacement: { name: "Modern Cafeteria", type: "Cafeteria", block: "L", capacity: 220, staff_count: 20, annual_budget: 140000, open_24h: true, rating: 4.2 } } },
+  { deleteOne: { filter: { name: "Unused Facility" } } }
+])
+{
+  acknowledged: true,
+  insertedCount: 1,
+  insertedIds: {
+    '0': ObjectId('6a23abd037006142340a82ac')
+  },
+  matchedCount: 3,
+  modifiedCount: 3,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+db.facilities.updateMany({}, { $set: { location: { type: "Point", coordinates: [7.4951, 6.4491] } } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 10,
+  modifiedCount: 10,
+  upsertedCount: 0
+}
+db.facilities.createIndex({ location: "2dsphere" })
+location_2dsphere
+db.facilities.find({
+  location: {
+    $near: {
+      $geometry: { type: "Point", coordinates: [7.4951, 6.4491] },
+      $maxDistance: 500
+    }
+  }
+})
+{
+  _id: ObjectId('6a23ab8537006142340a82a2'),
+  name: 'Main Library',
+  type: 'Library',
+  block: 'A',
+  capacity: 500,
+  staff_count: 20,
+  annual_budget: 200000,
+  open_24h: true,
+  rating: 4.5,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82a4'),
+  name: 'Engineering Lab',
+  type: 'Lab',
+  block: 'C',
+  capacity: 130,
+  staff_count: 12,
+  annual_budget: 144000,
+  open_24h: false,
+  rating: 3.5,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82a8'),
+  name: 'Security Office',
+  type: 'Security',
+  block: 'G',
+  capacity: 50,
+  staff_count: 30,
+  annual_budget: 90000,
+  open_24h: true,
+  rating: 3.9,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23abd037006142340a82ac'),
+  name: 'New Hall',
+  type: 'Hall',
+  block: 'K',
+  capacity: 250,
+  staff_count: 12,
+  annual_budget: 110000,
+  open_24h: false,
+  rating: 3.9,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82ab'),
+  name: 'Law Library',
+  type: 'Library',
+  block: 'J',
+  capacity: 300,
+  staff_count: 14,
+  annual_budget: 160000,
+  open_24h: true,
+  rating: 4.4,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82a7'),
+  name: 'Main Hall',
+  type: 'Hall',
+  block: 'F',
+  capacity: 1000,
+  staff_count: 10,
+  annual_budget: 250000,
+  open_24h: false,
+  rating: 4.1,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82aa'),
+  name: 'Medical Hall',
+  type: 'Hall',
+  block: 'I',
+  capacity: 400,
+  staff_count: 15,
+  annual_budget: 130000,
+  open_24h: false,
+  rating: 3.7,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82a6'),
+  name: 'Student Cafeteria',
+  type: 'Cafeteria',
+  block: 'E',
+  capacity: 200,
+  staff_count: 25,
+  annual_budget: 180000,
+  open_24h: true,
+  rating: 4,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82a3'),
+  name: 'Campus Clinic',
+  type: 'Clinic',
+  block: 'B',
+  capacity: 100,
+  staff_count: 18,
+  annual_budget: 150000,
+  open_24h: false,
+  rating: 3.8,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+{
+  _id: ObjectId('6a23ab8537006142340a82a5'),
+  name: 'Science Lab',
+  type: 'Lab',
+  block: 'D',
+  capacity: 170,
+  staff_count: 18,
+  annual_budget: 172800,
+  open_24h: false,
+  rating: 4.2,
+  location: {
+    type: 'Point',
+    coordinates: [
+      7.4951,
+      6.4491
+    ]
+  }
+}
+db.facilities.aggregate([
+  { $group: { _id: "$type", totalBudget: { $sum: "$annual_budget" }, averageRating: { $avg: "$rating" }, facilityCount: { $sum: 1 } } },
+  { $sort: { totalBudget: -1 } }
+], { allowDiskUse: true })
+{
+  _id: 'Hall',
+  totalBudget: 490000,
+  averageRating: 3.9,
+  facilityCount: 3
+}
+{
+  _id: 'Library',
+  totalBudget: 360000,
+  averageRating: 4.45,
+  facilityCount: 2
+}
+{
+  _id: 'Lab',
+  totalBudget: 316800,
+  averageRating: 3.85,
+  facilityCount: 2
+}
+{
+  _id: 'Cafeteria',
+  totalBudget: 180000,
+  averageRating: 4,
+  facilityCount: 1
+}
+{
+  _id: 'Clinic',
+  totalBudget: 150000,
+  averageRating: 3.8,
+  facilityCount: 1
+}
+{
+  _id: 'Security',
+  totalBudget: 90000,
+  averageRating: 3.9,
+  facilityCount: 1
+}
+db.facilities.find({ type: "Lab" }).explain("executionStats")
+{
+    parsedQuery: {
+      type: {
+        '$eq': 'Lab'
+      }
+    },
+    indexFilterSet: false,
+    queryHash: 'CCAA9855',
+    planCacheShapeHash: 'CCAA9855',
+    planCacheKey: 'AC684362',
+    optimizationTimeMillis: 2,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: {
+        type: {
+          '$eq': 'Lab'
+        }
+      },
+      nss: 'campus_db.facilities',
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 2,
+    executionTimeMillis: 12,
+    totalKeysExamined: 0,
+    totalDocsExamined: 10,
+    executionStages: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: {
+        type: {
+          '$eq': 'Lab'
+        }
+      },
+      nReturned: 2,
+      executionTimeMillisEstimate: 0,
+      works: 11,
+      advanced: 2,
+      needTime: 8,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      nss: 'campus_db.facilities',
+      direction: 'forward',
+      docsExamined: 10
+    }
+  },
+  queryShapeHash: '71617703B192076BCBDD12BCCFA6955E06C7AE6E1D5D89ECEC20EF385768B0EA',
+  command: {
+    find: 'facilities',
+    filter: {
+      type: 'Lab'
+    },
+    '$db': 'campus_db'
+  },
+  serverInfo: {
+    host: 'V',
+    port: 27017,
+    version: '8.3.2',
+    gitVersion: '89f54eb32e217d2f7bfcad50e5919f3033bb9611'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+db.facilities.distinct("type")
+db.facilities.distinct("block")
+[
+  'A', 'B', 'C', 'D',
+  'E', 'F', 'G', 'I',
+  'J', 'K'
+]
+db.facilities.countDocuments({ type: "Lab" })
+db.facilities.aggregate([{ $match: { type: "Lab" } }, { $group: { _id: null, count: { $sum: 1 } } }])
+{
+  _id: null,
+  count: 2
+}
+db.runCommand({ collStats: "facilities" })
+{
+        'page deltas rejected: build function returned false (disabled, in-memory split, or internal page constraints not met)': 0,
+        'page reconciliation calls': 1,
+        'page reconciliation calls for eviction': 1,
+        'page reconciliation calls for pages between 1 and 10MB': 0,
+        'page reconciliation calls for pages between 10 and 100MB': 0,
+        'page reconciliation calls for pages between 100MB and 1GB': 0,
+        'page reconciliation calls for pages over 1GB': 0,
+        'pages deleted': 0,
+        'pages eligible for delta generation': 0,
+        'pages written including an aggregated newest start durable timestamp': 0,
+        'pages written including an aggregated newest stop durable timestamp': 0,
+        'pages written including an aggregated newest stop timestamp': 0,
+        'pages written including an aggregated newest stop transaction ID': 0,
+        'pages written including an aggregated newest transaction ID': 0,
+        'pages written including an aggregated oldest start timestamp': 0,
+        'pages written including an aggregated prepare': 0,
+        'pages written including at least one prepare state': 0,
+        'pages written including at least one start durable timestamp': 0,
+        'pages written including at least one start timestamp': 0,
+        'pages written including at least one start transaction ID': 0,
+        'pages written including at least one stop durable timestamp': 0,
+        'pages written including at least one stop timestamp': 0,
+        'pages written including at least one stop transaction ID': 0,
+        'pages written with at least one internal page delta': 0,
+        'pages written with at least one leaf page delta': 0,
+        'records written including a prepare state': 0,
+        'records written including a start durable timestamp': 0,
+        'records written including a start timestamp': 0,
+        'records written including a start transaction ID': 0,
+        'records written including a stop durable timestamp': 0,
+        'records written including a stop timestamp': 0,
+        'records written including a stop transaction ID': 0,
+        'writes skipped in disaggregated storage': 0
+      },
+      session: { 'object compaction': 0 },
+      transaction: {
+        'a reader raced with a prepared transaction commit and skipped an update or updates': 0,
+        'number of times overflow removed value is read': 0,
+        'race to read prepared update retry': 0,
+        'rollback to stable applied btrees': 0,
+        'rollback to stable history store keys that would have been swept in non-dryrun mode': 0,
+        'rollback to stable history store records with stop timestamps older than newer records': 0,
+        'rollback to stable inconsistent checkpoint': 0,
+        'rollback to stable keys removed': 0,
+        'rollback to stable keys restored': 0,
+        'rollback to stable keys that would have been removed in non-dryrun mode': 0,
+        'rollback to stable keys that would have been restored in non-dryrun mode': 0,
+        'rollback to stable restored tombstones from history store': 0,
+        'rollback to stable restored updates from history store': 0,
+        'rollback to stable skipped btrees': 0,
+        'rollback to stable skipping delete rle': 0,
+        'rollback to stable skipping stable rle': 0,
+        'rollback to stable sweeping history store keys': 0,
+        'rollback to stable tombstones from history store that would have been restored in non-dryrun mode': 0,
+        'rollback to stable updates from history store that would have been restored in non-dryrun mode': 0,
+        'rollback to stable updates removed from history store': 0,
+        'rollback to stable updates that would have been removed from history store in non-dryrun mode': 0,
+        'update conflicts': 0
+      }
+    }
+  },
+  indexBuilds: [],
+  totalIndexSize: 57344,
+  indexSizes: { _id_: 36864, location_2dsphere: 20480 },
+  totalSize: 90112,
+  scaleFactor: 1,
+  ok: 1
+}
+campus_db
+
+
